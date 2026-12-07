@@ -107,7 +107,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 80px;
+    height: 100px;
     position: relative;
     /* header full center */
 }
@@ -121,6 +121,7 @@ header {
 .logo img {
     max-height: 68px;
     width: auto;
+    margin-top: 22px;
 }
 
 .nav-links {
