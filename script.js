@@ -52,21 +52,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const formData = new FormData(this);
-        await fetch("https://discord.com/api/webhooks/1579512765020635207/9BTPGHHiLKFIdEwPaRF-7J4KKHFNSLWrWGIORIM91HCvHmqPoBwaY0HdQFFHXl4u9_u4", {
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        fetch("https://discord.com/api/webhooks/1579512765020635207/9BTPGHHiLKFIdEwPaRF-7J4KKHFNSLWrWGIORIM91HCvHmqPoBwaY0HdQFFHXl4u9_u4", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ formData.entries() })
+            body: JSON.stringify({ data })
         });
         alert("Odesláno");
-        if (response.ok) {
-            console.log("Message sent successfully");
-        } else {
-            console.error(`Error: ${response.status} ${response.statusText}`);
-        }
     });
 });
